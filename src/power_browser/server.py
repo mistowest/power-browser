@@ -1,7 +1,5 @@
 """MCP tool registration and stdio entry point."""
 
-import asyncio
-
 from mcp.server.fastmcp import FastMCP
 
 from power_browser.browser import BrowserManager
