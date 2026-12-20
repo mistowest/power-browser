@@ -48,7 +48,11 @@ async def validate_url(url: str) -> str:
                 )
             except socket.gaierror as exc:
                 raise UnsafeUrlError("The hostname could not be resolved.") from exc
-            addresses = {record[4][0] for record in records}
+            addresses: set[str] = set()
+            for record in records:
+                address = record[4][0]
+                if isinstance(address, str):
+                    addresses.add(address)
             if not addresses or not all(_is_public_address(item) for item in addresses):
                 raise UnsafeUrlError("Hostnames resolving to non-public IPs are blocked.")
         return url
