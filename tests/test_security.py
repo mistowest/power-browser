@@ -22,5 +22,5 @@ async def test_rejects_unsafe_urls(url: str) -> None:
 
 
 @pytest.mark.asyncio
-async def test_accepts_public_https_domain() -> None:
-    assert await validate_url("https://example.com") == "https://example.com"
+async def test_accepts_public_https_ip() -> None:
+    assert await validate_url("https://8.8.8.8") == "https://8.8.8.8"
